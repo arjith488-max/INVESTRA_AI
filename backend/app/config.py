@@ -24,6 +24,7 @@ class Settings(BaseSettings):
         "http://localhost:3000,http://127.0.0.1:3000,"
         "app://investra.local"
     )
+    CORS_ORIGIN_REGEX: str = ""
 
     @model_validator(mode="after")
     def validate_production_secret(self):

@@ -22,10 +22,11 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
-# CORS Configuration (explicit trusted origins only)
+# CORS Configuration (explicit trusted origins, optional regex for preview deployments)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
+    allow_origin_regex=settings.CORS_ORIGIN_REGEX or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
