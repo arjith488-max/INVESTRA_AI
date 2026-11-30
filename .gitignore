@@ -1,0 +1,51 @@
+# Secrets, Credentials & Signing Keys
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+*.pem
+*.key
+keystore.properties
+!keystore.properties.example
+desktop-config.json
+local.properties
+
+# Databases, Runtime Evidence & Backups
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+backend/uploads/
+backend/backups/
+
+# Compiled Binaries & Distribution Packages
+*.apk
+*.aab
+*.exe
+*.blockmap
+*.msi
+
+# Dependencies & Build Intermediates
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+mobile/dist/
+mobile/.expo/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/.gradle/
+desktop/dist/
+desktop/web-dist/
+desktop/resources/backend/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.log

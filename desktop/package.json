@@ -1,0 +1,69 @@
+{
+  "name": "investra-ai-desktop",
+  "version": "1.0.0",
+  "description": "INVESTRA AI - Unified Autonomous Multi-Agent Investigation Platform (Windows Desktop)",
+  "main": "main.js",
+  "author": "Team CYBER DAWN - Panimalar Engineering College, Chennai",
+  "license": "PROPRIETARY",
+  "scripts": {
+    "sync:web": "node scripts/sync-web.js",
+    "start": "electron .",
+    "pack:win": "node scripts/sync-web.js && electron-builder --win --x64",
+    "build:win": "npm --prefix ../mobile exec -- expo export --platform web && node scripts/sync-web.js && electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.cyberdawn.investraai.desktop",
+    "productName": "INVESTRA AI",
+    "copyright": "Copyright © 2026 Team CYBER DAWN",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "web-dist/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/backend",
+        "to": "backend"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "publisherName": "Team CYBER DAWN",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "${productName} Setup ${version}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "INVESTRA AI",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "portable": {
+      "artifactName": "${productName} ${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  }
+}

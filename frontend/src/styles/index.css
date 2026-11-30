@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-background: #F7F9FC;
+  --surface-primary: #FFFFFF;
+  --surface-secondary: #F1F5F9;
+  --surface-elevated: #FFFFFF;
+  --ink-primary: #172033;
+  --ink-secondary: #475467;
+  --ink-muted: #667085;
+  --border-default: #E4E7EC;
+  --border-strong: #CBD5E1;
+  --accent-primary: #2563EB;
+  --accent-ai: #7C3AED;
+  --accent-warning: #D97706;
+  --focus-ring: rgba(37, 99, 235, 0.4);
+  --radius-control: 6px;
+  --radius-card: 10px;
+  --radius-panel: 16px;
+}
+
+body {
+  background-color: var(--app-background);
+  color: var(--ink-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Control States & Accessibility Focus Rings */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar for Enterprise Tables */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

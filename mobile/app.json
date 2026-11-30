@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "INVESTRA AI",
+    "slug": "investra-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F9FC"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cyberdawn.investraai",
+      "infoPlist": {
+        "NSCameraUsageDescription": "INVESTRA AI requires camera access to capture digital documents and forensic evidence in the field.",
+        "NSPhotoLibraryUsageDescription": "INVESTRA AI requires photo library access to attach incident screenshots and forensic captures to cases."
+      }
+    },
+    "android": {
+      "package": "com.cyberdawn.investraai",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#2563EB"
+      },
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "INVESTRA AI requires photo library access to ingest evidence artifacts.",
+          "cameraPermission": "INVESTRA AI requires camera access to scan forensic documents."
+        }
+      ],
+      [
+        "expo-document-picker"
+      ]
+    ]
+  }
+}
